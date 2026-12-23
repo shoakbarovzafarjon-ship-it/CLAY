@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLAY | Zafarjon Shoakbarov — Cybersecurity Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#0b0f19',
+                            card: '#111827',
+                            border: '#1f2937',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Subtle Cyber Grid Background */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.2);
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(31, 41, 55, 0.8);
+        }
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="cyber-grid antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 glass-card border-b border-gray-800/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-shield-halved text-gray-950 text-lg"></i>
+                    </div>
+                    <span class="font-mono font-bold text-xl tracking-wider text-white">CLAY<span class="text-cyan-400">_</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800/50 transition-colors">Home</a>
+                    <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800/50 transition-colors">About</a>
+                    <a href="#certificates" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800/50 transition-colors">Certificates</a>
+                    <a href="#languages" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800/50 transition-colors">Languages</a>
+                    <a href="#gallery" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800/50 transition-colors">Gallery</a>
+                    <a href="https://t.me/DeepSecurity_uz" target="_blank" rel="noopener noreferrer" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5">
+                        <i class="fa-brands fa-telegram"></i>
+                        <span>Contact</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900/95 backdrop-blur-xl border-b border-gray-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:text-cyan-400 hover:bg-gray-800">Home</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:text-cyan-400 hover:bg-gray-800">About</a>
+            <a href="#certificates" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:text-cyan-400 hover:bg-gray-800">Certificates</a>
+            <a href="#languages" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:text-cyan-400 hover:bg-gray-800">Languages</a>
+            <a href="#gallery" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:text-cyan-400 hover:bg-gray-800">Gallery</a>
+            <a href="https://t.me/DeepSecurity_uz" target="_blank" rel="noopener noreferrer" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cyan-400 hover:bg-gray-800">
+                <i class="fa-brands fa-telegram mr-2"></i>Contact (Telegram)
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center pt-20 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs sm:text-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Cybersecurity Enthusiast & Ethical Hacker</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                        Hi, I'm <br>
+                        <span class="text-gradient">Zafarjon Shoakbarov</span>
+                    </h1>
+                    
+                    <p class="font-mono text-sm sm:text-base text-emerald-400 mb-4 tracking-wide">
+                        &gt; Brand / Alias: <span class="text-white font-bold">CLAY</span>
+                    </p>
+                    
+                    <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Dedicated to ethical hacking, red teaming, and Linux systems. Exploring the world of cybersecurity one step at a time.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://t.me/DeepSecurity_uz" target="_blank" rel="noopener noreferrer" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/25 hover:opacity-90 hover:-translate-y-0.5 transition-all">
+                            <i class="fa-brands fa-telegram text-lg"></i>
+                            Join DeepSecurity_uz on Telegram
+                        </a>
+                        <a href="#certificates" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl glass-card text-white font-semibold text-sm sm:text-base hover:bg-gray-800/80 hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-certificate text-cyan-400"></i>
+                            View Certificates
+                        </a>
+                    </div>
+
+                    <!-- Quick Tech Highlights -->
+                    <div class="mt-10 pt-8 border-t border-gray-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-8 text-sm font-mono">
+                        <div class="flex items-center gap-2 text-gray-400">
+                            <i class="fa-solid fa-terminal text-emerald-400"></i>
+                            <span>Linux & Red Team</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-400">
+                            <i class="fa-solid fa-award text-cyan-400"></i>
+                            <span>3 Certifications</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-400">
+                            <i class="fa-solid fa-language text-emerald-400"></i>
+                            <span>UZ • EN • RU</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Profile Photo -->
+                <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 animate-float">
+                        <!-- Decorative Glowing Ring -->
+                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-cyan-500 to-emerald-500 opacity-30 blur-lg"></div>
+                        <!-- Frame -->
+                        <div class="relative w-full h-full rounded-3xl overflow-hidden border-2 border-cyan-500/40 bg-gray-900 glow-cyan">
+                            <img src="photo_2026-07-27_12-48-26.jpg" 
+                                 alt="Zafarjon Shoakbarov — CLAY" 
+                                 onerror="this.src='https://placehold.co/400x400/111827/06b6d4?text=Zafarjon+S.'"
+                                 class="w-full h-full object-cover object-center">
+                        </div>
+                        <!-- Floating Brand Badge -->
+                        <div class="absolute -bottom-4 -right-4 glass-card px-4 py-2 rounded-xl border border-emerald-500/40 shadow-xl flex items-center gap-2">
+                            <i class="fa-solid fa-user-shield text-emerald-400"></i>
+                            <span class="font-mono font-bold text-sm text-white">CLAY</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-gray-800/50">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="font-mono text-cyan-400 text-sm tracking-wider uppercase">// Profile & Background</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">About Me</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Second Photo with Glow and Caption -->
+                    <div class="lg:col-span-5">
+                        <div class="relative group">
+                            <div class="absolute -inset-1.5 rounded-2xl bg-gradient-to-r from-emerald-500/40 to-cyan-500/40 blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
+                            <div class="relative rounded-2xl overflow-hidden border border-gray-700 bg-gray-900">
+                                <img src="photo_2026-07-28_17-36-43.jpg" 
+                                     alt="Dedicated to continuous learning" 
+                                     onerror="this.src='https://placehold.co/600x450/111827/10b981?text=Continuous+Learning'"
+                                     class="w-full h-72 sm:h-80 object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-gray-950/90 via-gray-950/60 to-transparent p-4">
+                                    <p class="font-mono text-xs sm:text-sm text-emerald-400 flex items-center gap-2">
+                                        <i class="fa-solid fa-terminal"></i>
+                                        <span>Dedicated to continuous learning</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bio Details Card -->
+                    <div class="lg:col-span-7">
+                        <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+                            <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                                I'm <span class="text-white font-semibold">Zafarjon Shoakbarov</span> (<span class="font-mono text-cyan-400">CLAY</span>), a dedicated cybersecurity enthusiast focused on offensive security, ethical hacking, and Linux systems. I continuously sharpen my skills and share insights through my Telegram community, <a href="https://t.me/DeepSecurity_uz" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-medium">@DeepSecurity_uz</a>.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <!-- Full Name -->
+                                <div class="p-4 rounded-xl bg-gray-900/80 border border-gray-800 flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-id-card"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-mono text-gray-500 uppercase">Full Name</p>
+                                        <p class="text-white font-semibold text-sm sm:text-base mt-0.5">Zafarjon Shoakbarov</p>
+                                    </div>
+                                </div>
+
+                                <!-- Date of Birth -->
+                                <div class="p-4 rounded-xl bg-gray-900/80 border border-gray-800 flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-calendar-day"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-mono text-gray-500 uppercase">Date of Birth</p>
+                                        <p class="text-white font-semibold text-sm sm:text-base mt-0.5">April 15, 2013</p>
+                                    </div>
+                                </div>
+
+                                <!-- School -->
+                                <div class="p-4 rounded-xl bg-gray-900/80 border border-gray-800 flex items-start gap-3.5 sm:col-span-2">
+                                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-mono text-gray-500 uppercase">School</p>
+                                        <p class="text-white font-semibold text-sm sm:text-base mt-0.5">Zangiota District Specialized School</p>
+                                    </div>
+                                </div>
+
+                                <!-- Focus Areas -->
+                                <div class="p-4 rounded-xl bg-gray-900/80 border border-gray-800 flex items-start gap-3.5 sm:col-span-2">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-mono text-gray-500 uppercase">Focus Areas</p>
+                                        <p class="text-white font-semibold text-sm sm:text-base mt-0.5">Ethical Hacking, Red Team Operations, Linux Administration</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-gray-800/50 bg-gray-900/20">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="font-mono text-emerald-400 text-sm tracking-wider uppercase">// Credentials</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Certifications</h2>
+                    <p class="text-gray-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                        Recognized credentials in ethical hacking, red team analysis, and Linux systems.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Certificate 1 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-user-secret text-2xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-semibold border border-cyan-500/20">
+                                    2026
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+                                Cisco Ethical Hacker
+                            </h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Vulnerability assessment, penetration testing fundamentals, and ethical hacking methodologies.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-800/80 flex items-center gap-2 text-xs font-mono text-emerald-400">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Verified Credential</span>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 2 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-crosshairs text-2xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs font-semibold border border-emerald-500/20">
+                                    2026
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+                                Certified Red Team Analyst
+                            </h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Offensive security operations, adversarial thinking, and red team tactical analysis.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-800/80 flex items-center gap-2 text-xs font-mono text-emerald-400">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Verified Credential</span>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 3 -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-linux text-2xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-semibold border border-cyan-500/20">
+                                    2025
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+                                Cisco Linux Essentials
+                            </h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Command-line proficiency, Linux filesystem architecture, and core system administration.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-800/80 flex items-center gap-2 text-xs font-mono text-emerald-400">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Verified Credential</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages Section -->
+        <section id="languages" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-gray-800/50">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="font-mono text-cyan-400 text-sm tracking-wider uppercase">// Communication</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Languages</h2>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-8">
+                    <!-- Uzbek -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">🇺🇿</span>
+                                <span class="font-semibold text-white text-base sm:text-lg">Uzbek</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs font-bold border border-emerald-500/20">
+                                Native (100%)
+                            </span>
+                        </div>
+                        <div class="w-full h-3 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full transition-all duration-1000" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- English -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">🇬🇧</span>
+                                <span class="font-semibold text-white text-base sm:text-lg">English</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-bold border border-cyan-500/20">
+                                B1 Intermediate (60%)
+                            </span>
+                        </div>
+                        <div class="w-full h-3 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-1000" style="width: 60%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Russian -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">🇷🇺</span>
+                                <span class="font-semibold text-white text-base sm:text-lg">Russian</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-bold border border-cyan-500/20">
+                                B1 Intermediate (60%)
+                            </span>
+                        </div>
+                        <div class="w-full h-3 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-1000" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery / In Action Section -->
+        <section id="gallery" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-gray-800/50 bg-gray-900/20">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="font-mono text-emerald-400 text-sm tracking-wider uppercase">// Focus & Dedication</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Gallery & In Action</h2>
+                    <p class="text-gray-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                        Snapshots of continuous learning, study sessions, and cybersecurity focus.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Gallery Item 1: Portrait -->
+                    <div class="glass-card rounded-2xl overflow-hidden border border-cyan-500/30 glow-cyan group">
+                        <div class="relative h-72 overflow-hidden bg-gray-900">
+                            <img src="photo_2026-07-27_12-48-26.jpg"
+                                 alt="Zafarjon Shoakbarov — CLAY Portrait"
+                                 onerror="this.src='https://placehold.co/400x400/111827/06b6d4?text=Zafarjon+S.'"
+                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 border-t border-gray-800/80">
+                            <p class="font-mono text-xs text-cyan-400 mb-1">&gt; Identity</p>
+                            <h3 class="text-white font-semibold text-sm">Zafarjon Shoakbarov (CLAY)</h3>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2: About Study -->
+                    <div class="glass-card rounded-2xl overflow-hidden border border-emerald-500/30 glow-emerald group">
+                        <div class="relative h-72 overflow-hidden bg-gray-900">
+                            <img src="photo_2026-07-28_17-36-43.jpg"
+                                 alt="Dedicated to continuous learning"
+                                 onerror="this.src='https://placehold.co/600x450/111827/10b981?text=Continuous+Learning'"
+                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 border-t border-gray-800/80">
+                            <p class="font-mono text-xs text-emerald-400 mb-1">&gt; Discipline</p>
+                            <h3 class="text-white font-semibold text-sm">Dedicated to continuous learning</h3>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3: Newly Added Screenshot -->
+                    <div class="glass-card rounded-2xl overflow-hidden border border-cyan-500/40 glow-cyan group">
+                        <div class="relative h-72 overflow-hidden bg-gray-900">
+                            <img src="Снимок экрана 2026-12-23 131109.png"
+                                 alt="Focused Study Session"
+                                 onerror="this.src='https://placehold.co/600x450/111827/06b6d4?text=Study+Session'"
+                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 border-t border-gray-800/80">
+                            <p class="font-mono text-xs text-cyan-400 mb-1">&gt; In Action</p>
+                            <h3 class="text-white font-semibold text-sm">Focused study & problem solving</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / CTA Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-gray-800/50">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden border border-cyan-500/30 glow-cyan">
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
+                            <i class="fa-brands fa-telegram text-3xl"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white mb-4">Connect With Me</h2>
+                        <p class="text-gray-400 max-w-xl mx-auto mb-8 text-sm sm:text-base leading-relaxed">
+                            Follow my Telegram channel for cybersecurity insights, Linux tips, ethical hacking resources, and project updates.
+                        </p>
+                        <a href="https://t.me/DeepSecurity_uz" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-bold text-base shadow-lg shadow-cyan-500/25 hover:opacity-90 hover:scale-105 transition-all">
+                            <i class="fa-brands fa-telegram text-xl"></i>
+                            Join DeepSecurity_uz on Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800/80 py-8 px-4 sm:px-6 lg:px-8 bg-gray-950/60">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+            <div class="flex items-center gap-2 font-mono">
+                <i class="fa-solid fa-shield-halved text-cyan-500"></i>
+                <span>CLAY © 2026 Zafarjon Shoakbarov</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://t.me/DeepSecurity_uz" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5 font-mono">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>@DeepSecurity_uz</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
